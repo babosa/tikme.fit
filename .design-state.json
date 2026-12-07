@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "updatedAt": "2026-06-17T02:11:51.195Z",
+  "execution": {
+    "status": "ready_to_present",
+    "lastLintCheckedAt": "2026-06-17T02:11:13.121Z",
+    "lastLintSummary": {
+      "p0": 0,
+      "p1": 0,
+      "p2": 5,
+      "fileCount": 1,
+      "checkedAt": "2026-06-17T02:11:13.121Z"
+    },
+    "tweaksStatus": "provided",
+    "tweaksCount": 5,
+    "nudgeControlSummary": {
+      "total": 5,
+      "color": 2,
+      "nonColor": 3,
+      "slider": 2,
+      "select": 0,
+      "lightTheme": 1,
+      "darkTheme": 1
+    },
+    "buildStatus": "not_applicable",
+    "noBuildReason": "Static HTML single-file artifact, no build step required.",
+    "completedAt": "2026-06-17T02:11:51.194Z"
+  },
+  "designPlan": {
+    "status": "cancelled",
+    "cancelledAt": "2026-06-17T01:16:02.545Z",
+    "directExecutionRequested": true,
+    "directExecutionReason": "直接执行",
+    "directExecutionAt": "2026-06-17T01:16:02.545Z"
+  }
+}

@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="canvas:aspect-ratio" content="16:9" />
+  <title>TikMe – Counter & Voice Repeater | Metronome, Rep Counter & Workout Timer</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="TikMe is a smart counter and voice repeater app for fitness, practice training, memorization, and repetitive tasks. Custom counting rules, auto voice broadcast, and complete data stats. Free 7-day trial." />
+  <meta name="keywords" content="TikMe, counter app, voice repeater, metronome, rep counter, workout timer, fitness counter, repetition counter, rhythm counter, counting app, voice broadcast, exercise timer, set counter, practice timer, memorization tool, workout tracker, repetition tracker, audio counter, hands-free counter, fitness app, gym timer, interval counter, beat counter, tempo timer, counting tracker, workout planner, exercise counter, rep tracker, voice prompt, custom counter, workout routine, fitness tracker, training timer, repetition app, daily counter, progress tracker, habit counter, workout log, metronome app" />
+  <meta name="author" content="TikMe" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://tikme.fit" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tikme.fit" />
+  <meta property="og:title" content="TikMe – Counter & Voice Repeater" />
+  <meta property="og:description" content="Smart counter and voice repeater app for fitness, practice training, memorization, and repetitive tasks. Custom counting rules, auto voice broadcast, and complete data stats. Free 7-day trial." />
+  <meta property="og:site_name" content="TikMe" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TikMe – Counter & Voice Repeater" />
+  <meta name="twitter:description" content="Smart counter and voice repeater app for fitness, practice training, memorization, and repetitive tasks. Custom counting rules, auto voice broadcast, and complete data stats. Free 7-day trial." />
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#00A8D2" />
+  <meta name="apple-mobile-web-app-title" content="TikMe" />
+  <meta name="application-name" content="TikMe" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --seed-bg: #ffffff;
+      --seed-fg: #000000;
+      --seed-primary: #00A8D2;
+      --seed-accent: #FF8C42;
+      --seed-surface: #F8F9FA;
+      --seed-radius: 50px;
+      --seed-radius-sm: 16px;
+      --seed-gradient-start: #FF8C42;
+      --seed-gradient-mid: #00A8D2;
+      --seed-gradient-end: #00D2D3;
+
+      --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+      --space-unit: 8px;
+      --container-max: 1200px;
+      --nav-height: 72px;
+
+      --color-text: var(--seed-fg);
+      --color-text-secondary: #555555;
+      --color-text-muted: #888888;
+      --color-bg: var(--seed-bg);
+      --color-surface: var(--seed-surface);
+      --color-primary: var(--seed-primary);
+      --color-accent: var(--seed-accent);
+      --color-border: rgba(0,0,0,0.08);
+      --color-white: #ffffff;
+      --color-black: #000000;
+      --color-dark-100: #111111;
+      --color-dark-50: #0a0a0a;
+      --color-warm-orange: #FF8C42;
+      --color-warm-yellow: #FEC163;
+      --color-deep-purple: #4834D4;
+      --color-success: #2ED573;
+
+      --glass-white-8: rgba(255,255,255,0.08);
+      --glass-white-10: rgba(255,255,255,0.1);
+      --glass-white-12: rgba(255,255,255,0.12);
+      --glass-white-15: rgba(255,255,255,0.15);
+      --glass-white-16: rgba(255,255,255,0.16);
+      --glass-white-25: rgba(255,255,255,0.25);
+      --glass-white-40: rgba(255,255,255,0.4);
+      --glass-white-50: rgba(255,255,255,0.5);
+      --glass-white-55: rgba(255,255,255,0.55);
+      --glass-white-60: rgba(255,255,255,0.6);
+      --glass-white-65: rgba(255,255,255,0.65);
+      --glass-white-70: rgba(255,255,255,0.7);
+      --glass-white-80: rgba(255,255,255,0.8);
+      --glass-white-85: rgba(255,255,255,0.85);
+      --glass-black-6: rgba(0,0,0,0.06);
+      --glass-black-15: rgba(0,0,0,0.15);
+      --glass-black-20: rgba(0,0,0,0.2);
+      --glass-black-30: rgba(0,0,0,0.3);
+      --glass-accent-10: rgba(0,210,211,0.1);
+      --glass-primary-10: rgba(0,168,210,0.1);
+      --glass-start-10: rgba(255,140,66,0.1);
+      --glass-yellow-10: rgba(254,193,99,0.1);
+      --glass-purple-10: rgba(72,52,212,0.1);
+      --glass-success-10: rgba(46,213,115,0.1);
+      --glass-success-12: rgba(46,213,115,0.12);
+      --glass-primary-20: rgba(0,168,210,0.2);
+      --glass-primary-40: rgba(0,168,210,0.4);
+      --glass-start-15: rgba(255,140,66,0.15);
+
+      --radius-pill: var(--seed-radius);
+      --radius-card: var(--seed-radius-sm);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-primary);
+      color: var(--color-text);
+      background: var(--color-bg);
+      line-height: 1.5;
+      letter-spacing: -0.14px;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { border: none; cursor: pointer; font-family: inherit; }
+
+    .container {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* ========== NAVIGATION ========== */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--nav-height);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--color-border);
+      transition: background 0.3s ease;
+    }
+
+    .nav-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo img {
+      height: 38px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 450;
+      color: var(--color-text-secondary);
+      letter-spacing: -0.1px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--color-text); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: var(--color-text);
+      color: var(--color-bg);
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.1px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 30px var(--glass-black-20);
+    }
+
+    .btn-primary:focus {
+      outline: dashed 2px var(--color-text);
+      outline-offset: 3px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: var(--glass-white-16);
+      color: var(--color-white);
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.1px;
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--glass-white-25);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      background: var(--glass-white-25);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: transparent;
+      color: var(--color-text);
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 500;
+      border: 1.5px solid var(--color-border);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      border-color: var(--color-text);
+    }
+
+    /* Store download buttons */
+    .store-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+    }
+
+    .store-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px var(--glass-black-20);
+    }
+
+    .store-btn-google {
+      background: var(--color-text);
+      color: var(--color-bg);
+    }
+
+    .store-btn-apple {
+      background: var(--color-bg);
+      color: var(--color-text);
+      border: 1.5px solid rgba(0,0,0,0.15);
+    }
+
+    .store-btn-label {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .store-btn-label small {
+      font-size: 10px;
+      font-weight: 400;
+      opacity: 0.7;
+      letter-spacing: 0.3px;
+    }
+
+    .store-btn-label strong {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .store-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Store buttons on dark/gradient bg */
+    .store-btn-google.on-dark {
+      background: var(--color-white);
+      color: var(--color-black);
+    }
+
+    .store-btn-apple.on-dark {
+      background: var(--glass-white-16);
+      color: var(--color-white);
+      border: 1px solid var(--glass-white-25);
+      backdrop-filter: blur(10px);
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--nav-height);
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--seed-gradient-start) 0%, var(--color-warm-yellow) 20%, var(--seed-gradient-mid) 55%, var(--color-deep-purple) 75%, var(--seed-gradient-end) 95%);
+      z-index: 0;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, var(--glass-white-15) 0%, transparent 60%);
+    }
+
+    .hero-noise {
+      position: absolute;
+      inset: 0;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .hero-text { color: var(--color-white); }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--glass-white-80);
+      margin-bottom: 24px;
+      background: var(--glass-white-12);
+      padding: 8px 16px;
+      border-radius: 100px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-label-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--seed-accent);
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hero-title {
+      font-size: clamp(42px, 5.5vw, 82px);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -2.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span { display: block; }
+
+    .hero-subtitle {
+      font-size: clamp(17px, 1.2vw, 20px);
+      font-weight: 350;
+      line-height: 1.5;
+      letter-spacing: -0.1px;
+      color: var(--glass-white-85);
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Hero visual - phone screenshots gallery */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 560px;
+    }
+
+    .hero-phone {
+      position: relative;
+      width: 260px;
+      height: 540px;
+      background: var(--color-dark-100);
+      border-radius: 36px;
+      padding: 10px;
+      box-shadow:
+        0 40px 80px var(--glass-black-30),
+        0 0 0 1px var(--glass-white-10) inset;
+      transform: perspective(1200px) rotateY(-5deg) rotateX(2deg);
+      transition: transform 0.5s ease;
+      z-index: 3;
+    }
+
+    .hero-phone:hover {
+      transform: perspective(1200px) rotateY(0deg) rotateX(0deg);
+    }
+
+    .hero-phone-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      background: var(--color-white);
+    }
+
+    .hero-phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .phone-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .phone-slide.active {
+      opacity: 1;
+    }
+
+    .phone-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Side phone previews (smaller) */
+    .hero-phone-side {
+      position: absolute;
+      width: 180px;
+      height: 375px;
+      background: var(--color-dark-100);
+      border-radius: 28px;
+      padding: 8px;
+      box-shadow: 0 20px 50px var(--glass-black-20);
+      opacity: 0.7;
+      transition: opacity 0.4s, transform 0.4s;
+      z-index: 1;
+    }
+
+    .hero-phone-side:hover {
+      opacity: 0.9;
+    }
+
+    .hero-phone-side.side-left {
+      left: -40px;
+      top: 80px;
+      transform: perspective(1200px) rotateY(15deg) scale(0.9);
+    }
+
+    .hero-phone-side.side-right {
+      right: -40px;
+      top: 60px;
+      transform: perspective(1200px) rotateY(-15deg) scale(0.9);
+    }
+
+    .hero-phone-side .side-screen {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .hero-phone-side .side-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* Slide indicator dots */
+    .slide-dots {
+      position: absolute;
+      bottom: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .slide-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--glass-white-40);
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .slide-dot.active {
+      background: var(--color-white);
+      transform: scale(1.3);
+    }
+
+    .hero-float-card {
+      position: absolute;
+      background: var(--glass-white-12);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-white-15);
+      border-radius: 16px;
+      padding: 14px 18px;
+      color: var(--color-white);
+      animation: float-card 6s ease-in-out infinite;
+      z-index: 4;
+    }
+
+    .hero-float-card.card-1 { top: 30px; right: -50px; animation-delay: 0s; }
+    .hero-float-card.card-2 { bottom: 50px; left: -60px; animation-delay: 2s; }
+
+    .float-card-label {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--glass-white-60);
+      margin-bottom: 4px;
+    }
+
+    .float-card-value {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    @keyframes float-card {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ========== APP SHOWCASE SECTION ========== */
+    .app-showcase {
+      padding: 100px 0;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+      overflow: hidden;
+    }
+
+    .app-showcase-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .app-showcase-header .section-title {
+      margin: 0 auto 16px;
+    }
+
+    .app-showcase-header .section-desc {
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .showcase-screens {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 32px;
+      flex-wrap: nowrap;
+    }
+
+    .showcase-screen-item {
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .showcase-phone-frame {
+      width: 220px;
+      height: 460px;
+      background: var(--color-dark-100);
+      border-radius: 30px;
+      padding: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+      transition: transform 0.4s;
+    }
+
+    .showcase-phone-frame:hover {
+      transform: translateY(-8px);
+    }
+
+    .showcase-phone-frame .screen-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .showcase-phone-frame .screen-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .showcase-screen-label {
+      margin-top: 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-text);
+      letter-spacing: -0.2px;
+    }
+
+    .showcase-screen-desc {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin-top: 4px;
+      max-width: 200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ========== FEATURES SECTION ========== */
+    .features {
+      padding: 120px 0;
+      background: var(--color-bg);
+    }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--color-primary);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -1.5px;
+      margin-bottom: 16px;
+      max-width: 600px;
+    }
+
+    .section-desc {
+      font-size: 18px;
+      font-weight: 350;
+      line-height: 1.5;
+      color: var(--color-text-secondary);
+      max-width: 520px;
+      letter-spacing: -0.1px;
+    }
+
+    .features-header { margin-bottom: 72px; }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-card);
+      padding: 36px 32px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--seed-gradient-start), var(--seed-gradient-mid), var(--seed-gradient-end));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px var(--glass-black-6);
+      border-color: var(--color-border);
+    }
+
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .feature-icon svg { width: 24px; height: 24px; }
+
+    .feature-icon.icon-counting { background: var(--glass-start-10); }
+    .feature-icon.icon-counting svg { stroke: var(--seed-accent); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .feature-icon.icon-voice { background: var(--glass-primary-10); }
+    .feature-icon.icon-voice svg { stroke: var(--seed-primary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .feature-icon.icon-custom { background: var(--glass-accent-10); }
+    .feature-icon.icon-custom svg { stroke: var(--seed-gradient-end); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .feature-icon.icon-records { background: var(--glass-yellow-10); }
+    .feature-icon.icon-records svg { stroke: var(--color-warm-yellow); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .feature-icon.icon-lang { background: var(--glass-purple-10); }
+    .feature-icon.icon-lang svg { stroke: var(--color-deep-purple); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .feature-icon.icon-focus { background: var(--glass-success-10); }
+    .feature-icon.icon-focus svg { stroke: var(--color-success); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .feature-card p {
+      font-size: 15px;
+      font-weight: 350;
+      line-height: 1.55;
+      color: var(--color-text-secondary);
+      letter-spacing: -0.05px;
+    }
+
+    /* ========== HOW IT WORKS ========== */
+    .how-it-works {
+      padding: 120px 0;
+      background: var(--color-text);
+      color: var(--color-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .how-it-works::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, var(--glass-primary-20) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .how-it-works .section-label { color: var(--color-accent); }
+    .how-it-works .section-desc { color: var(--glass-white-60); }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      margin-top: 72px;
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 40px; left: 15%; right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--glass-white-15), transparent);
+    }
+
+    .step-item { text-align: center; position: relative; }
+
+    .step-number {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      background: var(--glass-white-8);
+      border: 1px solid var(--glass-white-10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      position: relative;
+    }
+
+    .step-number span {
+      background: linear-gradient(135deg, var(--seed-gradient-start), var(--seed-gradient-end));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .step-item h3 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 10px; }
+
+    .step-item p {
+      font-size: 15px;
+      font-weight: 350;
+      line-height: 1.6;
+      color: var(--glass-white-55);
+      max-width: 280px;
+      margin: 0 auto;
+    }
+
+    /* ========== AUDIENCE ========== */
+    .audience { padding: 120px 0; background: var(--color-bg); }
+
+    .audience-header { text-align: center; margin-bottom: 72px; }
+    .audience-header .section-title { margin: 0 auto 16px; }
+    .audience-header .section-desc { margin: 0 auto; text-align: center; }
+
+    .audience-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    .audience-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-card);
+      padding: 36px 28px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid transparent;
+    }
+
+    .audience-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px var(--glass-black-6);
+      border-color: var(--color-border);
+    }
+
+    .audience-emoji { font-size: 40px; margin-bottom: 18px; display: block; }
+    .audience-card h3 { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 8px; }
+    .audience-card p { font-size: 14px; font-weight: 350; line-height: 1.55; color: var(--color-text-secondary); }
+
+    /* ========== STATS ========== */
+    .stats-banner {
+      padding: 80px 0;
+      background: var(--color-surface);
+      border-top: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+
+    .stat-item h3 {
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -2px;
+      line-height: 1;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--seed-gradient-start), var(--seed-gradient-mid));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-item p {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ========== PRICING ========== */
+    .pricing { padding: 120px 0; background: var(--color-bg); }
+    .pricing-header { text-align: center; margin-bottom: 56px; }
+    .pricing-header .section-title { margin: 0 auto 16px; }
+    .pricing-header .section-desc { margin: 0 auto; text-align: center; }
+
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: var(--color-surface);
+      border-radius: var(--radius-card);
+      padding: 44px 36px;
+      border: 1px solid var(--color-border);
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 60px var(--glass-black-6);
+    }
+
+    .pricing-card.featured {
+      background: var(--color-text);
+      color: var(--color-white);
+      border-color: transparent;
+      box-shadow: 0 20px 60px var(--glass-black-15);
+    }
+
+    .pricing-card.featured .pricing-card-desc,
+    .pricing-card.featured .pricing-feature { color: var(--glass-white-65); }
+
+    .pricing-badge {
+      position: absolute;
+      top: -12px; right: 24px;
+      background: linear-gradient(135deg, var(--seed-gradient-start), var(--seed-gradient-mid));
+      color: var(--color-white);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 100px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .pricing-card-name {
+      font-size: 14px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    .pricing-card.featured .pricing-card-name { color: var(--glass-white-50); }
+
+    .pricing-card-price {
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: -2px;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .pricing-card-price .price-suffix {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: 0;
+      color: var(--color-text-muted);
+    }
+
+    .pricing-card.featured .pricing-card-price .price-suffix { color: var(--glass-white-40); }
+
+    .pricing-card-desc {
+      font-size: 15px;
+      font-weight: 350;
+      color: var(--color-text-secondary);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .pricing-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .pricing-feature {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--color-text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pricing-feature::before {
+      content: '';
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--glass-success-12);
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232ED573' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .pricing-card .btn-primary { width: 100%; justify-content: center; }
+    .pricing-card.featured .btn-primary { background: var(--color-white); color: var(--color-black); }
+    .pricing-card .btn-ghost { width: 100%; justify-content: center; }
+
+    /* ========== CTA ========== */
+    .cta-section { padding: 120px 0; position: relative; overflow: hidden; }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--seed-gradient-mid) 0%, var(--color-deep-purple) 30%, var(--color-dark-50) 60%, var(--seed-gradient-end) 100%);
+    }
+
+    .cta-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 50%, var(--glass-start-15) 0%, transparent 60%);
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: var(--color-white);
+    }
+
+    .cta-content .section-title { color: var(--color-white); margin: 0 auto 16px; max-width: 700px; }
+    .cta-content .section-desc { color: var(--glass-white-70); margin: 0 auto 40px; text-align: center; }
+
+    .cta-tagline {
+      font-size: 20px;
+      font-weight: 350;
+      color: var(--glass-white-60);
+      margin-bottom: 12px;
+      font-style: italic;
+      letter-spacing: -0.2px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      padding: 64px 0 40px;
+      background: var(--color-dark-50);
+      color: var(--glass-white-50);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+      align-items: start;
+    }
+
+    .footer-about {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand img {
+      height: 96px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    .footer-brand-text {
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--color-white);
+      letter-spacing: -0.5px;
+    }
+
+    .footer-about p {
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 360px;
+      text-align: center;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { font-size: 14px; color: var(--glass-white-50); transition: color 0.2s; }
+    .footer-col a:hover { color: var(--color-white); }
+
+    .footer-bottom {
+      padding-top: 32px;
+      border-top: 1px solid var(--glass-white-8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .footer-lang { display: flex; gap: 16px; }
+    .footer-lang span {
+      padding: 4px 12px;
+      border-radius: 100px;
+      background: var(--glass-white-8);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .footer-lang span:hover { background: var(--glass-white-12); }
+    .footer-lang span.active { background: var(--glass-white-12); color: var(--color-white); }
+
+    /* ========== MOBILE NAV ========== */
+    .nav-mobile-toggle {
+      display: none;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: transparent;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .nav-mobile-toggle span {
+      display: block;
+      width: 20px; height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: transform 0.3s;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; gap: 48px; }
+      .hero-subtitle { margin: 0 auto 40px; }
+      .hero-actions { justify-content: center; }
+      .hero-phone-side { display: none; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .audience-grid { grid-template-columns: repeat(2, 1fr); }
+      .showcase-screens { gap: 20px; }
+      .showcase-phone-frame { width: 180px; height: 375px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .footer-about { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 0 20px; }
+      .nav-links { display: none; }
+      .nav-mobile-toggle { display: flex; }
+      .hero { min-height: auto; padding: 120px 0 80px; }
+      .hero-phone { width: 220px; height: 460px; transform: none; }
+      .hero-phone:hover { transform: none; }
+      .hero-float-card { display: none; }
+      .features { padding: 80px 0; }
+      .features-grid { grid-template-columns: 1fr; }
+      .how-it-works { padding: 80px 0; }
+      .steps-grid { grid-template-columns: 1fr; gap: 40px; }
+      .steps-grid::before { display: none; }
+      .audience { padding: 80px 0; }
+      .audience-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+      .pricing { padding: 80px 0; }
+      .pricing-cards { grid-template-columns: 1fr; }
+      .cta-section { padding: 80px 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+      .showcase-screens { flex-direction: column; align-items: center; }
+      .showcase-phone-frame { width: 220px; height: 460px; }
+      .app-showcase { padding: 80px 0; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { letter-spacing: -1.5px; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .store-btn,
+      .hero-actions .btn-secondary { width: 100%; justify-content: center; }
+      .cta-actions { flex-direction: column; align-items: center; }
+      .cta-actions .store-btn { width: 100%; justify-content: center; }
+    }
+
+    /* ========== SCROLL ANIMATIONS ========== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" data-component="navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="Logo.png" alt="TikMe" />
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#download" class="btn-primary">Download</a>
+      </div>
+      <button class="nav-mobile-toggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+  <!-- ========== HERO ========== -->
+  <section class="hero" data-component="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <div class="hero-label">
+            <span class="hero-label-dot"></span>
+            Counter &amp; Voice Repeater
+          </div>
+          <h1 class="hero-title">
+            <span>Find Your</span>
+            <span>Steady Rhythm</span>
+          </h1>
+          <p class="hero-subtitle">
+            Your versatile metronome, voice repeater and digital counter for fitness, practice training, memorization and all repetitive tasks.
+          </p>
+          <div class="hero-actions">
+            <a href="https://play.google.com" target="_blank" rel="noopener" class="store-btn store-btn-google on-dark">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.396 12l2.302-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302L5.864 2.658z"/></svg>
+              <span class="store-btn-label"><small>GET IT ON</small><strong>Google Play</strong></span>
+            </a>
+            <a href="https://apps.apple.com" target="_blank" rel="noopener" class="store-btn store-btn-apple on-dark">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+              <span class="store-btn-label"><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-phone-side side-left">
+            <div class="side-screen">
+              <img src="app2.jpg" alt="Edit Tiking Plan" />
+            </div>
+          </div>
+          <div class="hero-phone">
+            <div class="hero-phone-screen">
+              <div class="phone-slide active" data-slide="0">
+                <img src="app1.jpg" alt="TikMe Home - Good Morning" />
+              </div>
+              <div class="phone-slide" data-slide="1">
+                <img src="app3.jpg" alt="TikMe Counting - Set 2" />
+              </div>
+              <div class="phone-slide" data-slide="2">
+                <img src="app2.jpg" alt="TikMe Edit Plan" />
+              </div>
+            </div>
+          </div>
+          <div class="hero-phone-side side-right">
+            <div class="side-screen">
+              <img src="app3.jpg" alt="Counting in Progress" />
+            </div>
+          </div>
+          <div class="slide-dots">
+            <div class="slide-dot active" data-dot="0"></div>
+            <div class="slide-dot" data-dot="1"></div>
+            <div class="slide-dot" data-dot="2"></div>
+          </div>
+          <div class="hero-float-card card-1">
+            <div class="float-card-label">Today</div>
+            <div class="float-card-value">248 Reps</div>
+          </div>
+          <div class="hero-float-card card-2">
+            <div class="float-card-label">Streak</div>
+            <div class="float-card-value">14 Days</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== APP SHOWCASE ========== -->
+  <section class="app-showcase" data-component="app-showcase">
+    <div class="container">
+      <div class="app-showcase-header reveal">
+        <div class="section-label">App Preview</div>
+        <h2 class="section-title">Clean, intuitive, distraction-free</h2>
+        <p class="section-desc">Set up your plan, start counting, and review your progress — all in a few taps.</p>
+      </div>
+      <div class="showcase-screens">
+        <div class="showcase-screen-item reveal">
+          <div class="showcase-phone-frame">
+            <div class="screen-inner">
+              <img src="app1.jpg" alt="Home Screen" />
+            </div>
+          </div>
+          <div class="showcase-screen-label">Your Dashboard</div>
+          <div class="showcase-screen-desc">Plans, stats, and one-tap start</div>
+        </div>
+        <div class="showcase-screen-item reveal">
+          <div class="showcase-phone-frame">
+            <div class="screen-inner">
+              <img src="app2.jpg" alt="Edit Plan" />
+            </div>
+          </div>
+          <div class="showcase-screen-label">Custom Plans</div>
+          <div class="showcase-screen-desc">Sets, reps, audio, and rest time</div>
+        </div>
+        <div class="showcase-screen-item reveal">
+          <div class="showcase-phone-frame">
+            <div class="screen-inner">
+              <img src="app3.jpg" alt="Counting" />
+            </div>
+          </div>
+          <div class="showcase-screen-label">Voice Counting</div>
+          <div class="showcase-screen-desc">Auto voice broadcast with progress</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section class="features" id="features" data-component="features">
+    <div class="container">
+      <div class="features-header reveal">
+        <div class="section-label">Core Features</div>
+        <h2 class="section-title">Everything you need to stay in rhythm</h2>
+        <p class="section-desc">Zero complex configuration. Customize your counting rules, follow clear voice broadcasts, and auto-save all records.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-counting"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h3>Custom Counting Rules</h3>
+          <p>Adjust sets, repetitions, work timing and rest intervals freely. Support fixed-count and countdown modes for any task rhythm.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-voice"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></div>
+          <h3>Auto Voice Broadcast</h3>
+          <p>Automatically announce numbers in steady rhythm. No need to check the screen while you focus on your task.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-custom"><svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+          <h3>Custom Voice Prompts</h3>
+          <p>Import or record personalized audio cues for counting, interval alerts and break reminders to fit your preferences.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-records"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <h3>Complete Data Stats</h3>
+          <p>Locally store all task logs, total counts, duration and cycle data. Visualize your progress on the homepage.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h3>Multilingual Support</h3>
+          <p>Supports English, Chinese, Japanese, Spanish with one-tap language switching for voice output and display text.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon icon-focus"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Distraction-Free</h3>
+          <p>Persistent screen-on mode, vibration reminders, quick pause/resume/skip. Clean minimalist UI without pop-ups.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section class="how-it-works" id="how-it-works" data-component="how-it-works">
+    <div class="container">
+      <div class="features-header reveal" style="text-align:center;">
+        <div class="section-label">Simple Steps</div>
+        <h2 class="section-title" style="margin-left:auto;margin-right:auto;color:var(--color-white);">Start counting in seconds</h2>
+        <p class="section-desc" style="margin-left:auto;margin-right:auto;">No sign-up required. Open the app and start your first rhythm session right away.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-item reveal">
+          <div class="step-number"><span>1</span></div>
+          <h3>Set Your Rules</h3>
+          <p>Define your sets, reps, work and rest intervals. Choose countdown or fixed-count mode.</p>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-number"><span>2</span></div>
+          <h3>Press Start</h3>
+          <p>Hit play and let TikMe guide you with automatic voice counting and rhythm cues.</p>
+        </div>
+        <div class="step-item reveal">
+          <div class="step-number"><span>3</span></div>
+          <h3>Track Progress</h3>
+          <p>All records are auto-saved locally. Review your total counts, duration and streaks anytime.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AUDIENCE ========== -->
+  <section class="audience" id="audience" data-component="audience">
+    <div class="container">
+      <div class="audience-header reveal">
+        <div class="section-label">Built For You</div>
+        <h2 class="section-title">Who uses TikMe?</h2>
+        <p class="section-desc">From fitness to study to daily routines — anyone who benefits from rhythmic counting and repetition tracking.</p>
+      </div>
+      <div class="audience-grid">
+        <div class="audience-card reveal">
+          <span class="audience-emoji"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="var(--glass-start-10)"/><path d="M20 12v4l3 2" stroke="var(--seed-accent)" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="20" r="8" stroke="var(--seed-accent)" stroke-width="2" fill="none"/></svg></span>
+          <h3>Fitness Enthusiasts</h3>
+          <p>Track reps and sets for bodyweight training, HIIT, and strength workouts with voice-guided counting.</p>
+        </div>
+        <div class="audience-card reveal">
+          <span class="audience-emoji"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="var(--glass-primary-10)"/><path d="M14 28V14l6 4 6-4v14" stroke="var(--seed-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+          <h3>Students &amp; Learners</h3>
+          <p>Practice recitation, instrument drills, and memorization with rhythmic repetition and audio cues.</p>
+        </div>
+        <div class="audience-card reveal">
+          <span class="audience-emoji"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="var(--glass-accent-10)"/><rect x="13" y="14" width="14" height="12" rx="2" stroke="var(--seed-gradient-end)" stroke-width="2" fill="none"/><line x1="13" y1="18" x2="27" y2="18" stroke="var(--seed-gradient-end)" stroke-width="2"/></svg></span>
+          <h3>Workers &amp; Makers</h3>
+          <p>Maintain steady pace for manual repetitive tasks, assembly work, knitting, or any rhythmic activity.</p>
+        </div>
+        <div class="audience-card reveal">
+          <span class="audience-emoji"><svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="var(--glass-yellow-10)"/><path d="M15 26l5-5 5 5" stroke="var(--color-warm-yellow)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><line x1="20" y1="21" x2="20" y2="14" stroke="var(--color-warm-yellow)" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <h3>Progress Trackers</h3>
+          <p>Anyone who wants to log long-term repetition data, build streaks, and visualize daily consistency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== STATS ========== -->
+  <section class="stats-banner" data-component="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal"><h3>4</h3><p>Languages</p></div>
+        <div class="stat-item reveal"><h3>7d</h3><p>Free Trial</p></div>
+        <div class="stat-item reveal"><h3>100%</h3><p>Local Storage</p></div>
+        <div class="stat-item reveal"><h3>&infin;</h3><p>Custom Rules</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRICING ========== -->
+  <section class="pricing" id="pricing" data-component="pricing">
+    <div class="container">
+      <div class="pricing-header reveal">
+        <div class="section-label">Pricing</div>
+        <h2 class="section-title">Simple, affordable subscription</h2>
+        <p class="section-desc">Try everything free for 7 days. Then continue with a low-cost weekly subscription.</p>
+      </div>
+      <div class="pricing-cards">
+        <div class="pricing-card reveal">
+          <div class="pricing-card-name">Free Trial</div>
+          <div class="pricing-card-price">$0 <span class="price-suffix">/ 7 days</span></div>
+          <p class="pricing-card-desc">Full access to every feature. No credit card required.</p>
+          <ul class="pricing-features">
+            <li class="pricing-feature">All counting &amp; cycle modes</li>
+            <li class="pricing-feature">Voice broadcast &amp; prompts</li>
+            <li class="pricing-feature">Data stats &amp; records</li>
+            <li class="pricing-feature">Multilingual interface</li>
+          </ul>
+          <a href="#download" class="btn-ghost">Start Free Trial</a>
+        </div>
+        <div class="pricing-card featured reveal">
+          <div class="pricing-badge">Best Value</div>
+          <div class="pricing-card-name">Weekly Plan</div>
+          <div class="pricing-card-price">$1.00 <span class="price-suffix">/ week</span></div>
+          <p class="pricing-card-desc">Unlock all features with a simple weekly subscription. Cancel anytime.</p>
+          <ul class="pricing-features">
+            <li class="pricing-feature">Everything in Free Trial</li>
+            <li class="pricing-feature">Unlimited custom voice prompts</li>
+            <li class="pricing-feature">Priority feature updates</li>
+            <li class="pricing-feature">Account sync &amp; recovery</li>
+          </ul>
+          <a href="#download" class="btn-primary">Subscribe Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA / DOWNLOAD ========== -->
+  <section class="cta-section" id="download" data-component="cta">
+    <div class="cta-bg"></div>
+    <div class="container">
+      <div class="cta-content reveal">
+        <p class="cta-tagline">"Consistency drives all progress."</p>
+        <h2 class="section-title">Start your rhythm today</h2>
+        <p class="section-desc">Download TikMe for all your counting and repetition needs. Free for 7 days, then just $1.00/week.</p>
+        <div class="cta-actions">
+          <a href="https://play.google.com" target="_blank" rel="noopener" class="store-btn store-btn-google on-dark">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.302 2.302a1 1 0 0 1 0 1.38l-2.302 2.302L15.396 12l2.302-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302L5.864 2.658z"/></svg>
+            <span class="store-btn-label"><small>GET IT ON</small><strong>Google Play</strong></span>
+          </a>
+          <a href="https://apps.apple.com" target="_blank" rel="noopener" class="store-btn store-btn-apple on-dark">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <span class="store-btn-label"><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="footer" data-component="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand">
+            <img src="Logo.png" alt="TikMe" />
+          </div>
+          <p>Your versatile rhythm voice counter for fitness, practice training, memorization, and all repetitive tasks. Find your steady rhythm with every repeat.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#download">Download</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="mailto:mysunpany@gmail.com">Feedback</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 TikMe. All rights reserved.</span>
+        <div class="footer-lang">
+          <span class="active">EN</span>
+          <span>&#x4E2D;&#x6587;</span>
+          <span>&#x65E5;&#x672C;&#x8A9E;</span>
+          <span>ES</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // Scroll reveal
+      var reveals = document.querySelectorAll('.reveal');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+      reveals.forEach(function(el) { observer.observe(el); });
+
+      // Nav scroll effect
+      var nav = document.querySelector('.nav');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+          nav.style.background = 'rgba(255, 255, 255, 0.95)';
+          nav.style.boxShadow = '0 1px 20px rgba(0,0,0,0.06)';
+        } else {
+          nav.style.background = 'rgba(255, 255, 255, 0.85)';
+          nav.style.boxShadow = 'none';
+        }
+      });
+
+      // Phone screenshot auto-slideshow
+      var slides = document.querySelectorAll('.phone-slide');
+      var dots = document.querySelectorAll('.slide-dot');
+      var currentSlide = 0;
+      var totalSlides = slides.length;
+
+      function goToSlide(index) {
+        slides.forEach(function(s) { s.classList.remove('active'); });
+        dots.forEach(function(d) { d.classList.remove('active'); });
+        slides[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentSlide = index;
+      }
+
+      dots.forEach(function(dot) {
+        dot.addEventListener('click', function() {
+          goToSlide(parseInt(this.getAttribute('data-dot')));
+        });
+      });
+
+      setInterval(function() {
+        goToSlide((currentSlide + 1) % totalSlides);
+      }, 4000);
+    })();
+  </script>
+</body>
+</html>

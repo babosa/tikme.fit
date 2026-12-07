@@ -1,0 +1,209 @@
+{
+  "designSystemApproved": false,
+  "activePage": "index.html",
+  "version": 1,
+  "createdAt": "2026-06-17T01:16:02.538Z",
+  "updatedAt": "2026-06-17T03:31:57.777Z",
+  "frames": [
+    {
+      "id": "index",
+      "kind": "html-file",
+      "title": "Main Canvas",
+      "fileName": "index.html",
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 810,
+      "status": "active",
+      "createdAt": "2026-06-17T02:04:00.545Z",
+      "updatedAt": "2026-06-17T02:04:00.545Z"
+    },
+    {
+      "id": "privacy",
+      "kind": "html-file",
+      "title": "Privacy",
+      "fileName": "privacy.html",
+      "x": 1500,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "status": "draft",
+      "createdAt": "2026-06-17T02:41:31.725Z",
+      "updatedAt": "2026-06-17T02:41:31.725Z"
+    },
+    {
+      "id": "terms",
+      "kind": "html-file",
+      "title": "Terms",
+      "fileName": "terms.html",
+      "x": 3000,
+      "y": 0,
+      "width": 1440,
+      "height": 900,
+      "status": "draft",
+      "createdAt": "2026-06-17T02:42:36.860Z",
+      "updatedAt": "2026-06-17T02:42:36.860Z"
+    }
+  ],
+  "activeFrameId": "index",
+  "tweaks": [
+    {
+      "control": "preset",
+      "label": "Appearance",
+      "presetOptions": [
+        {
+          "label": "Light",
+          "patches": [
+            {
+              "value": "#ffffff",
+              "variable": "--seed-bg"
+            },
+            {
+              "value": "#000000",
+              "variable": "--seed-fg"
+            },
+            {
+              "value": "#00A8D2",
+              "variable": "--seed-primary"
+            },
+            {
+              "value": "#FF8C42",
+              "variable": "--seed-accent"
+            },
+            {
+              "value": "#F8F9FA",
+              "variable": "--seed-surface"
+            },
+            {
+              "value": "#FF8C42",
+              "variable": "--seed-gradient-start"
+            },
+            {
+              "value": "#00A8D2",
+              "variable": "--seed-gradient-mid"
+            },
+            {
+              "value": "#00D2D3",
+              "variable": "--seed-gradient-end"
+            }
+          ],
+          "value": "light"
+        },
+        {
+          "label": "Dark",
+          "patches": [
+            {
+              "value": "#0a0a0a",
+              "variable": "--seed-bg"
+            },
+            {
+              "value": "#ffffff",
+              "variable": "--seed-fg"
+            },
+            {
+              "value": "#00C4E8",
+              "variable": "--seed-primary"
+            },
+            {
+              "value": "#FFB072",
+              "variable": "--seed-accent"
+            },
+            {
+              "value": "#1a1a2e",
+              "variable": "--seed-surface"
+            },
+            {
+              "value": "#FFB072",
+              "variable": "--seed-gradient-start"
+            },
+            {
+              "value": "#00C4E8",
+              "variable": "--seed-gradient-mid"
+            },
+            {
+              "value": "#00E8E9",
+              "variable": "--seed-gradient-end"
+            }
+          ],
+          "value": "dark"
+        },
+        {
+          "label": "Warm",
+          "patches": [
+            {
+              "value": "#FFFAF5",
+              "variable": "--seed-bg"
+            },
+            {
+              "value": "#1a1a1a",
+              "variable": "--seed-fg"
+            },
+            {
+              "value": "#E07B3C",
+              "variable": "--seed-primary"
+            },
+            {
+              "value": "#FF6348",
+              "variable": "--seed-accent"
+            },
+            {
+              "value": "#FFF0E5",
+              "variable": "--seed-surface"
+            },
+            {
+              "value": "#FF6348",
+              "variable": "--seed-gradient-start"
+            },
+            {
+              "value": "#E07B3C",
+              "variable": "--seed-gradient-mid"
+            },
+            {
+              "value": "#FFC048",
+              "variable": "--seed-gradient-end"
+            }
+          ],
+          "value": "warm"
+        }
+      ],
+      "value": "light",
+      "variable": "--appearance-preset"
+    },
+    {
+      "control": "color",
+      "group": "Colors",
+      "label": "Brand Primary",
+      "value": "#00A8D2",
+      "variable": "--seed-primary"
+    },
+    {
+      "control": "color",
+      "group": "Colors",
+      "label": "Brand Accent",
+      "value": "#FF8C42",
+      "variable": "--seed-accent"
+    },
+    {
+      "control": "slider",
+      "group": "Layout",
+      "label": "Button Radius",
+      "max": 50,
+      "min": 0,
+      "step": 1,
+      "unit": "px",
+      "value": "50px",
+      "variable": "--seed-radius"
+    },
+    {
+      "control": "slider",
+      "group": "Layout",
+      "label": "Card Radius",
+      "max": 32,
+      "min": 0,
+      "step": 1,
+      "unit": "px",
+      "value": "16px",
+      "variable": "--seed-radius-sm"
+    }
+  ]
+}
